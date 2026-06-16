@@ -1,0 +1,75 @@
+{% extends 'consultations/base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Saved Profiles</h1>
+        <p class="text-muted">All created numerological profiles.</p>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            {% if persons %}
+
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Birth Date</th>
+                        <th>City</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for person in persons %}
+                    <tr>
+                        <td>
+                            <strong>{{ person.first_name }} {{ person.last_name }}</strong>
+                        </td>
+
+                        <td>{{ person.date_of_birth }}</td>
+
+                        <td>{{ person.city_of_residence }}</td>
+
+                        <td class="text-end">
+                            <a href="{% url 'person_detail' person.pk %}" class="btn btn-sm btn-dark me-1">
+                                View Profile
+                            </a>
+
+                            <a href="{% url 'person_delete' person.pk %}" class="btn btn-sm btn-outline-danger ms-2">
+                                Delete Profile
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% else %}
+
+            <div class="alert alert-info mb-0">
+                No profiles found.
+            </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'person_create' %}" class="btn btn-dark me-2">
+            Create New Profile
+        </a>
+
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+            Home Page
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

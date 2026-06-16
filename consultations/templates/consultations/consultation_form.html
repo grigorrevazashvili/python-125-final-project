@@ -1,0 +1,90 @@
+{% extends 'consultations/base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Create Consultation</h1>
+        <p class="text-muted">
+            Select a saved profile and create a numerological consultation.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        {% if form.errors %}
+                        <div class="alert alert-danger">
+                            Please correct the errors below.
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label">Person</label>
+                            {{ form.person }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Calculated Numbers</label>
+                            {{ form.calculated_numbers }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Psychomatrix</label>
+                            {{ form.psychomatrix }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Thinking Type</label>
+                            {{ form.thinking_type }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Recommendations</label>
+                            {{ form.recommendations }}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Attached File</label>
+                            {{ form.attached_file }}
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100">
+                            Save Consultation
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">What will you get?</h4>
+
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Calculated Numbers</li>
+                        <li class="list-group-item">Psychomatrix 3x3 Grid</li>
+                        <li class="list-group-item">Thinking Type</li>
+                        <li class="list-group-item">Personal Recommendations</li>
+                        <li class="list-group-item">Uploaded File Support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'person_list' %}" class="btn btn-outline-secondary">
+            Back to Saved Profiles
+        </a>
+    </div>
+</div>
+
+{% endblock %}

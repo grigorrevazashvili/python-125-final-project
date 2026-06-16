@@ -1,0 +1,88 @@
+{% extends 'consultations/base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Create Numerology Profile</h1>
+        <p class="text-muted">
+            Enter the details below and discover your numerological insights.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        {% if form.errors %}
+                        <div class="alert alert-danger">
+                            Please correct the errors below.
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-3">
+                            <label class="form-label">First Name</label>
+                            {{ form.first_name }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Last Name</label>
+                            {{ form.last_name }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Date of Birth</label>
+                            {{ form.date_of_birth }}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Place of Birth</label>
+                            {{ form.place_of_birth }}
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">City of Residence</label>
+                            {{ form.city_of_residence }}
+                        </div>
+
+                        <button type="submit" class="btn btn-dark w-100">
+                            Create Profile
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">What will you get?</h4>
+
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">Calculated Numbers</li>
+                        <li class="list-group-item">Psychomatrix 3x3 Grid</li>
+                        <li class="list-group-item">Thinking Type</li>
+                        <li class="list-group-item">Personal Recommendations</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+            Home Page
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

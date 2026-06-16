@@ -1,0 +1,67 @@
+{% extends 'consultations/base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="display-4 fw-bold">
+            {{ subtitle }}
+        </h1>
+
+        <p class="lead text-muted mt-3">
+            Enter your personal information and receive
+            a detailed numerological profile, psychomatrix,
+            thinking type and personalized recommendations.
+        </p>
+
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+
+                    <h4>Create Profile</h4>
+
+                    <p class="text-muted">
+                        Generate a new numerological profile.
+                    </p>
+
+                    <a href="{% url 'person_create' %}" class="btn btn-dark w-100">
+                        Create Your Profile
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow-sm border-0">
+                <div class="card-body text-center">
+
+                    <h4>Saved Profiles</h4>
+
+                    <p class="text-muted">
+                        Browse all created profiles.
+                    </p>
+
+                    <a href="{% url 'person_list' %}" class="btn btn-outline-dark w-100">
+                        View Saved Profiles
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,161 @@
+{% extends 'consultations/base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Numerology Profile Result</h1>
+        <p class="text-muted">Your calculated numerological profile.</p>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">Personal Information</h4>
+
+                    <p><strong>Name:</strong> {{ person.first_name }} {{ person.last_name }}</p>
+                    <p><strong>Date of Birth:</strong> {{ person.date_of_birth }}</p>
+                    <p><strong>Place of Birth:</strong> {{ person.place_of_birth }}</p>
+                    <p><strong>City:</strong> {{ person.city_of_residence }}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">Calculated Numbers</h4>
+
+                    <div class="row g-3">
+                        <div class="col-6">
+                            <div class="border rounded p-3 text-center">
+                                <p class="text-muted mb-1">First Number</p>
+                                <h2>{{ calculated_numbers.first }}</h2>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="border rounded p-3 text-center">
+                                <p class="text-muted mb-1">Second Number</p>
+                                <h2>{{ calculated_numbers.second }}</h2>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="border rounded p-3 text-center">
+                                <p class="text-muted mb-1">Third Number</p>
+                                <h2>{{ calculated_numbers.third }}</h2>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="border rounded p-3 text-center">
+                                <p class="text-muted mb-1">Fourth Number</p>
+                                <h2>{{ calculated_numbers.fourth }}</h2>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">Psychomatrix</h4>
+
+                    <table class="table table-bordered text-center align-middle">
+                        <tr>
+                            <td><strong>1</strong><br>{{ matrix_display.1 }}</td>
+                            <td><strong>4</strong><br>{{ matrix_display.4 }}</td>
+                            <td><strong>7</strong><br>{{ matrix_display.7 }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2</strong><br>{{ matrix_display.2 }}</td>
+                            <td><strong>5</strong><br>{{ matrix_display.5 }}</td>
+                            <td><strong>8</strong><br>{{ matrix_display.8 }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3</strong><br>{{ matrix_display.3 }}</td>
+                            <td><strong>6</strong><br>{{ matrix_display.6 }}</td>
+                            <td><strong>9</strong><br>{{ matrix_display.9 }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">Thinking Type</h4>
+
+                    <p class="fs-5">{{ thinking_type }}</p>
+
+                    <h5 class="mt-4">Recommendations</h5>
+
+                    {% if recommendations %}
+                    <ul class="list-group list-group-flush">
+                        {% for recommendation in recommendations %}
+                        <li class="list-group-item">{{ recommendation }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                    <p class="text-muted">No recommendations available.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-lg-12">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <h4 class="mb-4">Attached Files</h4>
+
+                {% if consultations %}
+                {% for consultation in consultations %}
+                {% if consultation.attached_file %}
+                <p>
+                    <a href="{{ consultation.attached_file.url }}" target="_blank" class="btn btn-outline-dark">
+                        View Attached File
+                    </a>
+                </p>
+                {% endif %}
+                {% empty %}
+                <p class="text-muted">No files uploaded.</p>
+                {% endfor %}
+                {% else %}
+                <p class="text-muted">No files uploaded.</p>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="text-center mt-5">
+        <p><strong>Profile saved successfully.</strong></p>
+
+        <a href="{% url 'person_create' %}" class="btn btn-dark me-2">
+            Create New Profile
+        </a>
+
+        <a href="{% url 'person_list' %}" class="btn btn-outline-secondary me-2">
+            Saved Profiles
+        </a>
+
+        <a href="{% url 'person_delete' person.pk %}" class="btn btn-outline-danger">
+            Delete Profile
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
